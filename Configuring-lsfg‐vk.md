@@ -101,8 +101,8 @@ When vulkan inserts lsfg-vk, it read the configuration file, and when the app ma
 
 When lsfg-vk starts for an app, it prints something like this:
 
-``lsfg-vk: Loaded configuration for </full/path/to/exe>
-  Multiplier: 2
-  Flow Scale: 1
-  Performance Mode: Enabled
-  HDR Mode: Disabled``
+    lsfg-vk: Loaded configuration for </full/path/to/exe>
+      Multiplier: 2
+      Flow Scale: 1
+      Performance Mode: Enabled
+      HDR Mode: Disabled``
