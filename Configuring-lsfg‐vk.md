@@ -8,7 +8,7 @@ First select or create a new **profile** on the left pane. The profile name is t
 
 The profile name field is the third item in the right pane. You can manually set it, or you can choose the process picker GUI; the button right to the profile name lets you select a *running* process. It then sets an appropriate profile name. Make sure the game is running in the background.
 
-**Lossless.dll Path:** If Lossless Scaling is installed in a non-default location, set the path at the top using the file picker.
+Lossless.dll Path: If Lossless Scaling is installed in a non-default location, set the path at the top using the file picker.
 
 Other options are explained below.
 
@@ -19,10 +19,8 @@ Other options are explained below.
 
 **lsfg-vk** uses a [TOML](https://toml.io/en/) config file at `~/.config/lsfg-vk/conf.toml`. You can override the path with the `LSFG_CONFIG` environment variable. You may delete the configuration file and launch any Vulkan app to generate a new one.
 
-The configuration is split in two parts, a global configuration and a game-specific configuration:
+The configuration is split in two parts, a global configuration and game-specific configurations:
 ### Global Settings
-
-The global section is used for setting up the layer as a whole. These are the properties you can set there:
 
 | Property  | Type    | Description                                                                                                                                                                                                                                                                              |
 | --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -35,8 +33,6 @@ Typically this section looks like this:
     no_fp16 = false
 
 ### Game-specific Settings
-
-The game section is where you configure the behavior of each game.
 
 | Property                    | Type                                  | Description                                                                                                                                     |
 | --------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -105,8 +101,8 @@ When vulkan inserts lsfg-vk, it read the configuration file, and when the app ma
 
 When lsfg-vk starts for an app, it prints something like this:
 
-``    lsfg-vk: Loaded configuration for </full/path/to/exe>
-      Multiplier: 2
-      Flow Scale: 1
-      Performance Mode: Enabled
-      HDR Mode: Disabled``
+``lsfg-vk: Loaded configuration for </full/path/to/exe>
+  Multiplier: 2
+  Flow Scale: 1
+  Performance Mode: Enabled
+  HDR Mode: Disabled``
