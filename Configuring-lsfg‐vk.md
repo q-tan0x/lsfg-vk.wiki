@@ -4,13 +4,16 @@ You can configure **lsfg-vk** with the graphical configurator **lsfg-vk-ui**, or
 
 If you installed **lsfg-vk-ui**, launch it from your application menu or by running `lsfg-vk-ui` in a terminal. The appearance may vary depending on your GTK theme.
 
-- **Profiles:** On the left, select or create profiles. Each profile matches a game or application by its command name or executable. You may also specify `.exe` files launched through proton or wine.
-- **Lossless.dll Path:** If Lossless Scaling is installed in a non-default location, set the path at the top using the file picker.
-- **Profile Name/Process Picker:** Use the picker button to select a running process and automatically set the profile name. Make sure the game is running in the background.
-- **Settings:** Adjust options like multiplier, flow scale, and performance mode. Changes apply in real time if the profile exists before launching the game.
+First select or create a new **profile** on the left pane. The profile name is to match a game or application by its command name or executable. For a Proton/Wine app, specify the `.exe` file.
+
+The profile name field is the third item in the right pane. You can manually set it, or you can choose the process picker GUI; the button right to the profile name lets you select a *running* process. It then sets an appropriate profile name. Make sure the game is running in the background.
+
+**Lossless.dll Path:** If Lossless Scaling is installed in a non-default location, set the path at the top using the file picker.
+
+Other options are explained below.
 
 > [!TIP]
-> If a game uses a launcher or injecting through the `.exe` file didn't work, try launching your game with `LSFG_PROCESS=custom_name`, which will override the detected process name and use the respective profile.
+> If ordinary matching of the profile name doesn't work, you can launch your game with `LSFG_PROCESS=<custom_name>`. Then match is done against `<custom_name>`.
 
 ##  Using the configuration file
 
@@ -37,7 +40,7 @@ The game section is where you configure the behavior of each game.
 
 | Property                    | Type                                  | Description                                                                                                                                     |
 | --------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `exe`                       | string                                | The executable name to match. This can be a fractional path to the executable, Windows executable (develop branch only!) or the command name. This field is the profile in the GUI.  |
+| `exe`                       | string                                | The executable name to match. This can be a fractional path to the executable, Windows executable (develop branch only!) or the command name. This field is the "profile" in the GUI.  |
 | `multiplier`                | integer                               | The frame generation multiplier (e.g., 2, 3, 4). You can go as high as you want. Setting this value to 1 temporarily disables lsfg-vk.          |
 | `performance_mode`          | boolean                               | Switches to a lighter frame generation model. This can massively improve performance (2x to 8x faster) with a slight quality loss.              |
 | `flow_scale`                | float (0.25 to 1.0)                   | `performance_mode` is preferred to `flow_scale`, and when the former is `false`, this field is used. It specifies the relative resolution of the internal image used for motion estimation.
@@ -102,8 +105,8 @@ When vulkan inserts lsfg-vk, it read the configuration file, and when the app ma
 
 When lsfg-vk starts for an app, it prints something like this:
 
->>    lsfg-vk: Loaded configuration for </full/path/to/exe>
->>      Multiplier: 2
->>      Flow Scale: 1
->>      Performance Mode: Enabled
->>      HDR Mode: Disabled
+``    lsfg-vk: Loaded configuration for </full/path/to/exe>
+      Multiplier: 2
+      Flow Scale: 1
+      Performance Mode: Enabled
+      HDR Mode: Disabled``
