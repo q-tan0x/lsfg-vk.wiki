@@ -10,7 +10,7 @@ The profile name field is the third item in the right pane. You can manually set
 
 Lossless.dll Path: If Lossless Scaling is installed in a non-default location, set the path at the top using the file picker.
 
-Other options are explained below.
+Other game specific options are explained below.
 
 > [!TIP]
 > If ordinary matching of the profile name doesn't work, you can launch your game with `LSFG_PROCESS=<custom_name>`. Then match is done against `<custom_name>`.
@@ -39,7 +39,7 @@ Typically this section looks like this:
 | `exe`                       | string                                | The executable name to match. This can be a fractional path to the executable, Windows executable (develop branch only!) or the command name. You can also match against the environment variable `LSFG_PROCESS`, as explained above. This field is the "profile" in the GUI.  |
 | `multiplier`                | integer                               | The frame generation multiplier (e.g., 2, 3, 4). For example if it is 4, lsfg-vk inserts three synthesized frames. You can go as high as you want. Setting this value to 1 temporarily disables lsfg-vk.          |
 | `performance_mode`          | boolean                               | Switches to a lighter frame generation model. This can massively improve performance (2x to 8x faster) with a slight quality loss.              |
-| `flow_scale`                | float (0.25 to 1.0)                   | `performance_mode` is preferred to `flow_scale`, and when the former is `false`, this field is used. It specifies the relative resolution of the internal image used for motion estimation.
+| `flow_scale`                | float (0.25 to 1.0)                   | First note `performance_mode` is preferred to `flow_scale`. It specifies the relative resolution of the internal image used for motion estimation. When this value is smaller, the gpu work is smaller and the quality becomes worse.
 | `hdr_mode`                  | boolean                               | Switches the shaders to HDR mode (scRGB not supported). Only set this to `true` when using HDR.                                                 |
 | `experimental_present_mode` | enum (`fifo`, `mailbox`, `immediate`) | Overrides the present mode without altering synchronization logic. Choose `fifo` unless you understand. Very experimental. (Note: `fifo` and `vsync` are the same thing.)             |
 
@@ -49,7 +49,6 @@ An example section is this. Notice the section name is common; for all apps it i
     exe = "Borderlands.exe"
     multiplier = 2
     performance_mode = true
-    # Since performance_mode is true, this is ignored.
     flow_scale = 1.0
     hdr_mode = false
     experimental_present_mode = "fifo"
