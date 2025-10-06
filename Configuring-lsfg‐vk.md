@@ -36,8 +36,8 @@ Typically this section looks like this:
 
 | Property                    | Type                                  | Description                                                                                                                                     |
 | --------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `exe`                       | string                                | The executable name to match. This can be a fractional path to the executable, Windows executable (develop branch only!) or the command name. This field is the "profile" in the GUI.  |
-| `multiplier`                | integer                               | The frame generation multiplier (e.g., 2, 3, 4). You can go as high as you want. Setting this value to 1 temporarily disables lsfg-vk.          |
+| `exe`                       | string                                | The executable name to match. This can be a fractional path to the executable, Windows executable (develop branch only!) or the command name. You can also match against the environment variable `LSFG_PROCESS`, as explained above. This field is the "profile" in the GUI.  |
+| `multiplier`                | integer                               | The frame generation multiplier (e.g., 2, 3, 4). For example if it is 4, lsfg-vk inserts three synthesized frames. You can go as high as you want. Setting this value to 1 temporarily disables lsfg-vk.          |
 | `performance_mode`          | boolean                               | Switches to a lighter frame generation model. This can massively improve performance (2x to 8x faster) with a slight quality loss.              |
 | `flow_scale`                | float (0.25 to 1.0)                   | `performance_mode` is preferred to `flow_scale`, and when the former is `false`, this field is used. It specifies the relative resolution of the internal image used for motion estimation.
 | `hdr_mode`                  | boolean                               | Switches the shaders to HDR mode (scRGB not supported). Only set this to `true` when using HDR.                                                 |
@@ -105,4 +105,4 @@ When lsfg-vk starts for an app, it prints something like this:
       Multiplier: 2
       Flow Scale: 1
       Performance Mode: Enabled
-      HDR Mode: Disabled``
+      HDR Mode: Disabled
