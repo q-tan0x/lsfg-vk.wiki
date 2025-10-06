@@ -1,7 +1,6 @@
-After installing **lsfg-vk**, you can configure it either with the graphical configuration editor (**lsfg-vk-ui**) or manually by editing the configuration file. You may also choose to use pure environment variables.
+You can configure **lsfg-vk** with the graphical configurator **lsfg-vk-ui**, or manually by editing the configuration file. You may also use environment variables.
 
-The first two approches are **hot-reloadable**, meaning that if lsfg-vk is **activated** when the game is started, any changes to the configuration will apply immediately.
-## Using the configuration editor
+## Graphical configurator
 
 If you installed **lsfg-vk-ui**, launch it from your application menu or by running `lsfg-vk-ui` in a terminal. The appearance may vary depending on your GTK theme.
 
@@ -15,7 +14,7 @@ If you installed **lsfg-vk-ui**, launch it from your application menu or by runn
 
 ##  Using the configuration file
 
-**lsfg-vk** uses a TOML config file at `~/.config/lsfg-vk/conf.toml`. You can override the path with the `LSFG_CONFIG` environment variable. You may delete the configuration file and launch any Vulkan app to generate a new one.
+**lsfg-vk** uses a [TOML](https://toml.io/en/) config file at `~/.config/lsfg-vk/conf.toml`. You can override the path with the `LSFG_CONFIG` environment variable. You may delete the configuration file and launch any Vulkan app to generate a new one.
 
 The configuration is split in two parts, a global configuration and a game-specific configuration:
 ### Global Settings
@@ -27,18 +26,34 @@ The global section is used for setting up the layer as a whole. These are the pr
 | `dll`     | path    | If you didn't install Lossless Scaling into traditional directories, you can override the path to the `Lossless.dll` file using this property.                                                                                                                                           |
 | `no_fp16` | boolean | (develop branch only!) On some older NVIDIA cards, specifically the 1000-series and older, FP16 acceleration is known to be much *slower* than traditional FP32. If you are on one of those cards, set this property to true. DO NOT TOUCH ON AMD SYSTEMS OR YOU WILL SLASH PERFORMANCE. |
 
+Typically this section looks like this:
+
+    [global]
+    no_fp16 = false
+
 ### Game-specific Settings
 
-The game section is where you configure behavior for specific games.
+The game section is where you configure the behavior of each game.
 
 | Property                    | Type                                  | Description                                                                                                                                     |
 | --------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `exe`                       | string                                | The executable name to match. This can be a fractional path to the executable, Windows executable (develop branch only!) or the command name.   |
+| `exe`                       | string                                | The executable name to match. This can be a fractional path to the executable, Windows executable (develop branch only!) or the command name. This field is the profile in the GUI.  |
 | `multiplier`                | integer                               | The frame generation multiplier (e.g., 2, 3, 4). You can go as high as you want. Setting this value to 1 temporarily disables lsfg-vk.          |
-| `flow_scale`                | float (0.25 to 1.0)                   | Lowers the resolution of the internal image used for motion estimation. This can improve performance, although `performance_mode` is preferred. |
 | `performance_mode`          | boolean                               | Switches to a lighter frame generation model. This can massively improve performance (2x to 8x faster) with a slight quality loss.              |
+| `flow_scale`                | float (0.25 to 1.0)                   | `performance_mode` is preferred to `flow_scale`, and when the former is `false`, this field is used. It specifies the relative resolution of the internal image used for motion estimation.
 | `hdr_mode`                  | boolean                               | Switches the shaders to HDR mode (scRGB not supported). Only set this to `true` when using HDR.                                                 |
-| `experimental_present_mode` | enum (`fifo`, `mailbox`, `immediate`) | Overrides the present mode without altering synchronization logic. Very experimental. (Note: `fifo` and `vsync` are the same thing)             |
+| `experimental_present_mode` | enum (`fifo`, `mailbox`, `immediate`) | Overrides the present mode without altering synchronization logic. Choose `fifo` unless you understand. Very experimental. (Note: `fifo` and `vsync` are the same thing.)             |
+
+An example section is this. Notice the section name is common; for all apps it is `[[game]]`.
+
+    [[game]]
+    exe = "Borderlands.exe"
+    multiplier = 2
+    performance_mode = true
+    # Since performance_mode is true, this is ignored.
+    flow_scale = 1.0
+    hdr_mode = false
+    experimental_present_mode = "fifo"
 
 #### Finding the Correct `exe` Value
 
@@ -76,3 +91,19 @@ You may use these environment variables to enable **lsfg-vk** as well. Please no
 | `LSFG_PERFORMANCE_MODE`          | `1` or `0`                              | Enable fast frame generation                      |
 | `LSFG_HDR_MODE`                  | `1`                                     | Enable HDR mode                                   |
 | `LSFG_EXPERIMENTAL_PRESENT_MODE` | `fifo`, `vsync`, `mailbox`, `immediate` | Override present mode                             |
+
+## How do I launch lsfg-vk?
+
+All you do is the configuration above, and that's all.
+
+On installation, lsfg-vk is registered as a "layer" of vulkan. It means when vulkan is used by an app, lsfg-vk is always inserted. In particular, lsfg-vk works for non-Steam games too.
+
+When vulkan inserts lsfg-vk, it read the configuration file, and when the app matches the `exe` (or "profile" in GUI) it applies the configuration for that game.
+
+When lsfg-vk starts for an app, it prints something like this:
+
+>>    lsfg-vk: Loaded configuration for </full/path/to/exe>
+>>      Multiplier: 2
+>>      Flow Scale: 1
+>>      Performance Mode: Enabled
+>>      HDR Mode: Disabled
