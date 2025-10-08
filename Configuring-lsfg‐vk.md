@@ -39,7 +39,7 @@ Typically this section looks like this:
 | `exe`                       | string                                | The executable name to match. This can be a fractional path to the executable, Windows executable (develop branch only!) or the command name. You can also match against the environment variable `LSFG_PROCESS`, as explained above. This field is the "profile" in the GUI.  |
 | `multiplier`                | integer                               | The frame generation multiplier (e.g., 2, 3, 4). For example if it is 4, lsfg-vk inserts three synthesized frames. You can go as high as you want. Setting this value to 1 temporarily disables lsfg-vk.          |
 | `performance_mode`          | boolean                               | Switches to a lighter frame generation model. This can massively improve performance (2x to 8x faster) with a slight quality loss.              |
-| `flow_scale`                | float (0.25 to 1.0)                   | First note `performance_mode` is preferred to `flow_scale`. It specifies the relative resolution of the internal image used for motion estimation. When this value is smaller, the gpu work is smaller and the quality becomes worse.
+| `flow_scale`                | float (0.25 to 1.0)                   | First note `performance_mode` is preferred to `flow_scale`. Try first `1.0` for this. It specifies the relative resolution of the internal image used for motion estimation. When this value is smaller, the required gpu work is smaller, with worse quality.
 | `hdr_mode`                  | boolean                               | Switches the shaders to HDR mode (scRGB not supported). Only set this to `true` when using HDR.                                                 |
 | `experimental_present_mode` | enum (`fifo`, `mailbox`, `immediate`) | Overrides the present mode without altering synchronization logic. Choose `fifo` unless you understand. Very experimental. (Note: `fifo` and `vsync` are the same thing.)             |
 
@@ -76,6 +76,11 @@ done
 Alternatively, set any name you like and launch the game with `LSFG_PROCESS=<custom_name>`.
 
 Please note that the development version of lsfg-vk allows you to specify the Windows executable directly, making the above script pointless.
+
+## Actual FPS
+
+What is the FPS you get? Suppose you set the FPS to 60 by the game option or by the environment variable `DXVK_FRAME_RATE=60`, and lsfg-vk's multiplier is 2. Then the final fps will be 120 (as long as the gpu and the monitor can support it.)
+
 ## Using environment variables
 
 You may use these environment variables to enable **lsfg-vk** as well. Please note that launching a game with `LSFG_LEGACY=1` will fully disable the configuration system.
